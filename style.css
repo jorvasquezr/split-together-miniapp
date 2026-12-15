@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--tg-theme-secondary-bg-color,#f0f5f3);color:var(--tg-theme-text-color,#123932)}
+main{max-width:520px;margin:auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+header,.row,.price,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;overflow-wrap:anywhere}header span{text-align:right;max-width:50%}
+h1,h2{letter-spacing:-.04em;margin:16px 0 10px}h1{font-size:28px}h2{font-size:19px;margin:0}
+p,small{font-size:13px;opacity:.85}
+section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding:18px;background:var(--tg-theme-bg-color,white);border-radius:20px;margin-bottom:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+input,select,button{font:inherit;font-size:16px;font-weight:400;color:inherit;background:var(--tg-theme-secondary-bg-color,#f0f5f3);border:0;border-radius:12px;padding:11px;min-height:46px;width:100%;min-width:0}
+.amount,button{background:#07654f;color:white}
+.amount select{width:auto;background:#ffffff21;font-weight:600}
+option{background:var(--tg-theme-bg-color,white);color:var(--tg-theme-text-color,#123932)}
+.price{font-size:36px;font-weight:700}
+.price input{background:transparent;font:inherit;padding:0}
+.price input::placeholder{color:#a6d9c9}
+.tabs label{position:relative;flex:1;text-align:center;padding:13px 4px;border-radius:12px;background:var(--tg-theme-secondary-bg-color,#f0f5f3)}
+.tabs input{position:absolute;inset:0;opacity:0;margin:0}
+.tabs label:has(:checked){background:#c4f4df;color:#075644}
+.tabs label:focus-within{outline:2px solid #119773}
+.row label{display:flex;align-items:center;overflow-wrap:anywhere}
+.row input[type=checkbox]{min-width:20px;width:20px;accent-color:#087458}
+.row input[type=number]{width:74px}
+.row b{white-space:nowrap;font-size:14px}
+button{font-weight:700;min-height:52px;cursor:pointer}button:disabled{opacity:.55}

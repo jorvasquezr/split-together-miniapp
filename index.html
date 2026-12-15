@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Nuevo gasto · Split Together</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><strong>◩ &nbsp; Split Together</strong><span id="project">Vista previa</span></header>
+<h1>Nuevo gasto</h1>
+<p id="notice">Vista previa sin conexión. Abre el formulario desde Telegram con /formulario para registrar un gasto.</p>
+<form autocomplete="off">
+<section class="amount">
+<div class="row"><label for="amount">Monto</label><select id="currency" aria-label="Moneda"><option>CRC</option><option>USD</option></select></div>
+<div class="price"><span id="symbol">₡</span><input id="amount" inputmode="decimal" required maxlength="13" placeholder="0" aria-describedby="hint"></div>
+<small id="hint">Colones enteros, sin separadores de miles</small>
+</section>
+<section>
+<label>Detalle<input id="detail" required maxlength="100" placeholder="Ej. Compras de la semana"></label>
+<label>Categoría<select id="category" required></select></label>
+<label>Pagó<select id="payer" required></select></label>
+<label>Fecha<input type="date" required id="date"></label>
+</section>
+<section>
+<h2>Reparto</h2>
+<div class="tabs">
+<label><input type="radio" name="mode" value="equal" checked>Por igual</label>
+<label><input type="radio" name="mode" value="percent">Porcentaje</label>
+</div>
+<div id="people"></div>
+<small id="status" role="status"></small>
+</section>
+<button type="submit" disabled>Revisar en Telegram →</button>
+</form>
+</main>
+</body>
+</html>
