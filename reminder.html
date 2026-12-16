@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Recordatorios · Split Together</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="reminder.js"></script>
+</head>
+<body>
+<main>
+<header><strong>◩ &nbsp; Split Together</strong><span>Hora de Costa Rica</span></header>
+<h1>Nuevo recordatorio</h1>
+<form autocomplete="off">
+<section>
+<label>Descripción<input id="description" required maxlength="180" placeholder="Ej. Pagar el alquiler"></label>
+<label>Repetir<select id="repeat">
+<option value="once">Una sola vez</option>
+<option value="daily">Todos los días</option>
+<option value="business">Lunes a viernes</option>
+<option value="weekly">Cada semana</option>
+<option value="monthly">Cada mes</option>
+</select></label>
+<label>Fecha de inicio<input type="date" id="date" required></label>
+<label>Hora<input type="time" id="hour" required></label>
+<small id="hint"></small>
+</section>
+<section>
+<h2>¿A quién avisar?</h2>
+<small>Cuentas de Telegram vinculadas de tus proyectos y tu propia cuenta.</small>
+<div id="people"></div>
+</section>
+<p role="status" id="notice">Abre este formulario desde /recordatorios en Telegram.</p>
+<button disabled type="submit">Crear recordatorio</button>
+<button type="button" id="cancel" style="background:transparent;color:inherit">Cancelar</button>
+</form>
+</main>
+</body>
+</html>
