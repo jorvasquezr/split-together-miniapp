@@ -40,10 +40,14 @@ function refresh() {
   const amount = el('amount').value.trim().replace(',','.')
   const units = Math.round(Number(amount)*(usd?100:1))
   const valid = (usd ? /^\d+([.]\d{1,2})?$/ : /^\d+$/).test(amount) && units>0 && units<=99999999999
+  const personal = form.elements.mode.value === 'personal'
+  const payer = Number(el('payer').value)
+  el('people').hidden = personal
   const custom = form.elements.mode.value === 'percent'
-  const weights = members.map(({check,pct}) => {
+  const weights = members.map(({check,pct},i) => {
     pct.hidden = !custom
     pct.disabled = !custom || !check.checked
+    if (personal) return Number(i === payer)
     return check.checked ? (custom ? Number(pct.value) : 1) : 0
   })
   const sum = weights.reduce((a,b)=>a+b,0)
@@ -55,9 +59,11 @@ function refresh() {
     order.slice(0,extra).forEach(({i})=>shares[i]++)
   }
   members.forEach(({output},i)=>output.textContent = ok&&valid ? el('symbol').textContent+(usd?(shares[i]/100).toFixed(2):shares[i].toLocaleString('es-CR')) : '—')
-  el('status').textContent = custom ? 'Asignado '+sum+' % de 100 %' : sum+' participante(s)'
+  el('status').textContent = personal
+    ? config.members[payer]+' cubre el 100 %'+(valid ? ' · '+members[payer].output.textContent : '')+' · Sin deuda'
+    : custom ? 'Asignado '+sum+' % de 100 %' : sum+' participante(s)'
   submit.disabled = demo || !valid || !ok || !el('detail').value.trim()
-  return {key:config.key, currency, amount, detail:el('detail').value.trim(), date:el('date').value, category:Number(el('category').value), payer:Number(el('payer').value), custom, weights}
+  return {key:config.key, currency, amount, detail:el('detail').value.trim(), date:el('date').value, category:Number(el('category').value), payer, personal, custom, weights}
 }
 form.addEventListener('input',refresh)
 form.addEventListener('submit',event=>{

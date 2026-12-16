@@ -23,3 +23,7 @@ option{background:var(--tg-theme-bg-color,white);color:var(--tg-theme-text-color
 .row input[type=number]{width:74px}
 .row b{white-space:nowrap;font-size:14px}
 button{font-weight:700;min-height:52px;cursor:pointer}button:disabled{opacity:.55}
+
+.tabs{gap:5px}
+.tabs label{font-size:clamp(12px,3.7vw,14px);min-width:0}
+#people[hidden]{display:none}
