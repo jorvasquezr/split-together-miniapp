@@ -14,6 +14,15 @@ if (config?.key) {
     submit.textContent = 'Guardar cambios'
   }
   for (const field of ['description','repeat','date','hour']) el(field).value = config[field]
+  const enabled = document.createElement('input')
+  enabled.type = 'checkbox'
+  enabled.checked = config.enabled !== false
+  const state = document.createElement('div')
+  state.className = 'row'
+  const label = document.createElement('label')
+  label.append(enabled, 'Recordatorio activo')
+  state.append(label)
+  el('hint').after(state)
   const users = config.members.map((name,i) => {
     const row = document.createElement('div')
     row.className = 'row'
@@ -48,7 +57,7 @@ if (config?.key) {
   form.addEventListener('submit',event => {
     event.preventDefault()
     if (!submit.disabled) send({description:el('description').value.trim(),repeat:el('repeat').value,
-      date:el('date').value,hour:el('hour').value,selected:selected()})
+      date:el('date').value,hour:el('hour').value,selected:selected(),enabled:enabled.checked})
   })
   el('cancel').onclick = () => send({cancel:true})
   refresh()
